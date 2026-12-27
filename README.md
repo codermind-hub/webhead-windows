@@ -1,57 +1,75 @@
-# WEBHEAD for Windows
+# WEBHEAD: open Windows apps with a hand gesture
 
-Say "Hey Spidey" or press F9, make the web-shooter, and a web opens over your desktop with your apps in it. Close your fist on one, pull, and it opens.
+WEBHEAD is a free app launcher for Windows that you use with your hand, like Spider-Man. Make the web-shooter pose at your webcam, and a web opens over your desktop with your apps hanging in it. Reach for one, make a fist, pull, and it opens.
 
-![A spider web open over the desktop with eight apps hanging in it. A red gloved hand reaches for Paint.](docs/web.webp)
+![A hand in a red web-patterned glove makes the web-shooter pose. A web opens across the screen with eight apps in it. The hand grabs Paint and pulls, and Paint opens.](docs/demo.webp)
 
-**[Download it for Windows](../../releases/latest)**. Pick `WEBHEAD-Setup.exe`. You need 64-bit Windows 10 or 11 and a webcam. So far it has been tested on one Windows 11 laptop.
+### [Download WEBHEAD for Windows](https://github.com/codermind-hub/webhead-windows/releases/latest/download/WEBHEAD-Setup.exe)
 
-> This is an unofficial, free fan project. It isn't made, endorsed or approved by Marvel, Disney or Sony. Spider-Man and everything related to him belongs to its owners.
+Free, 115 MB. You need 64-bit Windows 10 or 11 and a webcam. So far it has been tested on one Windows 11 laptop.
 
-WEBHEAD waits by the clock with the camera off. The camera runs only after you call it: about six seconds if nothing happens, or until you put the web away.
+> This is an unofficial fan project. It isn't made, endorsed or approved by Marvel, Disney or Sony. Spider-Man and everything related to him belongs to its owners.
 
-## Install
+## How it works
 
-Run `WEBHEAD-Setup.exe` from [the latest release](../../releases/latest). It installs for the current user without admin rights, starts with Windows, and is removed from Settings > Apps like anything else.
+| Shoot | Aim | Pull |
+| :---: | :---: | :---: |
+| <img src="docs/shoot.webp" width="225" alt="Gloved hand with the index finger, little finger and thumb out"> | <img src="docs/aim.webp" width="225" alt="Open gloved hand"> | <img src="docs/pull.webp" width="225" alt="Gloved fist"> |
+| Index and little finger out, middle two folded. Hold still for a moment. | Open your hand and move it to an app. | Close your fist on it and pull. The app opens. |
 
-It isn't signed, so Windows may say "Windows protected your PC". Choose More info, then Run anyway.
+The camera is off until you call it, by pressing **F9** or saying **"Hey Spidey"**. It goes off again when you're done.
 
-## Work on it
+## Set it up
 
-- `npm install`, then `npm start` runs it from source
-- `npm test` runs the tests
-- `npm run installer` makes `release/WEBHEAD-Setup.exe`
+It takes about two minutes.
 
-| Where | What |
+1. **Install it.** [Download `WEBHEAD-Setup.exe`](https://github.com/codermind-hub/webhead-windows/releases/latest/download/WEBHEAD-Setup.exe) and open it. Windows may say "Windows protected your PC", because the app isn't signed. Choose **More info**, then **Run anyway**.
+2. **Pick your apps.** The setup window opens by itself. Tick up to 24 apps and drag them where you want them. **Add a game or file** is for anything that isn't in the list.
+
+   ![The setup window. The three moves are on the left, your web of apps on the right, and the list of apps below it.](docs/setup.webp)
+
+3. **Try it.** Click **Try it now**, or press **F9**. Show the web-shooter to the camera from about half a metre away and hold still. When the web opens, aim, grab and pull.
+4. **Close the window.** WEBHEAD waits by the clock and starts with Windows, so it's always one key away.
+
+Worth switching on in setup:
+
+- **Or say "Hey Spidey"** lets you call it by voice.
+- **Teach it my hand** helps if it doesn't recognise your pose.
+- **Set my reach** decides how far you move your hand to cross the screen.
+- Click the **F9** key at the top to use a different one.
+
+## Using it
+
+- **More than eight apps?** They go on extra pages. Hold your open hand at the left or right edge of the screen to turn the page.
+- **Hand tired?** Once the web is open, the mouse and the arrow keys work too.
+- **Changed your mind?** Press **Esc**, click an empty spot, or press **F9** again.
+- **Want to change something?** Right-click the web icon by the clock and choose **Set up WEBHEAD**.
+
+## If something isn't working
+
+| What happens | What to do |
 | --- | --- |
-| `app/session.js` | One key press from start to finish. Every step has a time limit that ends with the camera off and the screen clear. |
-| `app/main.js` | Windows, the key, the tray, starting with Windows, opening apps |
-| `src/lens.ts` | The camera strip: finds the hand, coaches the pose, teaches it yours |
-| `src/stage.ts` | The web: aiming, grabbing, pulling |
-| `src/scene.ts` | The 3D scene: where everything sits and how it moves |
-| `src/silk.ts` | The web itself. Its motion runs on the graphics chip |
-| `src/tile.ts` | The glass app tiles |
-| `src/glove3d.ts` | The glove: bends a 3D hand to match the tracked one |
-| `src/scene2d.ts` | A flat version for PCs with graphics trouble |
-| `app/ear.js`, `app/phrases.js`, `src/ear.ts` | Listening for "Hey Spidey" |
-| `src/setup.ts` | The setup window |
+| F9 does something else | Hold **Fn** and press F9, or click the F9 key in setup and choose another. |
+| It doesn't see your hand | Face the camera in good light, about half a metre away. Choose the right camera in setup, then try **Teach it my hand**. |
+| The camera picture is black | Open the camera's shutter. Check that Windows allows it: Settings > Privacy & security > Camera. |
+| "Hey Spidey" gets no answer | Switch it on in setup, and check Settings > Privacy & security > Microphone. Say it on its own, not in the middle of a sentence. If it misses you, say it again. |
+| The web is slow or looks wrong | Tick **Simple graphics** in setup. |
+| You can't find WEBHEAD | Look for the web icon by the clock, behind the **^** arrow. |
+| Something else | Right-click the web icon, choose **Show the problem log**, and [tell us what happened](https://github.com/codermind-hub/webhead-windows/issues/new). Issues are public, so read the log through first: it can include the names of your camera and microphone, but never pictures or sound. |
 
-## Rules worth keeping
+## Is it private?
 
-- **No full-screen window outside a session.** Version 1 kept one over the desktop all the time, and a drawing mistake turned it solid black. The web window now exists only while a web is open.
-- **three.js clears to solid black until its first real frame.** `scene.ts` sets a see-through clear colour before anything else.
-- **Apps are opened with `shell.openPath`, not `explorer.exe`,** which froze the app for five seconds.
-- Camera pictures and sound are read on the PC and never saved or sent. The app blocks its own access to the internet.
+Yes. Camera pictures and sound are read on your PC and are never saved or sent. The app even blocks its own access to the internet. The camera runs only after you call it. "Hey Spidey" is off until you switch it on, because it keeps the microphone open.
 
-## Hey Spidey
+## Remove it
 
-Off until someone switches it on, because it keeps the microphone open. It runs offline in its own process and stops while the PC is locked. Nothing is recorded.
-It listens for speech sounds, not words, and knows how the phrase comes out in different accents: with an Indian accent, "Hey Spidey" can reach the model as "his baby". Those forms only count when said on their own, not in the middle of a sentence.
+Go to Settings > Apps > Installed apps, find WEBHEAD and choose **Uninstall**. Your WEBHEAD settings go with it.
 
-In tests with real room noise it caught 215 of 217 calls from 184 computer voices, Hindi ones included, and a real recording of someone it had missed before. It never went off in 85 minutes of a book and a play read aloud. A short sentence that sounds the same, such as "His baby." on its own, can still set it off.
-To add a pronunciation, see `app/phrases.js`.
+## For developers
 
-## Credits
+WEBHEAD is built with Electron, three.js, MediaPipe hand tracking and sherpa-onnx. `npm install` and `npm start` run it from source. [How it's built](docs/DEVELOPING.md) has the rest.
+
+## Credits and licence
 
 - Hand tracking: MediaPipe, Apache License 2.0
 - Listening: sherpa-onnx and a keyword model by pkufool, Apache License 2.0
@@ -60,12 +78,4 @@ To add a pronunciation, see `app/phrases.js`.
 
 The full texts are in [`app/THIRD-PARTY-NOTICES.txt`](app/THIRD-PARTY-NOTICES.txt).
 
-## Licence
-
 The code is under the [MIT License](LICENSE). The glove pictures, `public/hand/back.webp` and `public/hand/palm.webp`, are not: they were made on ElevenLabs' free plan and are for non-commercial use only.
-
-## When something goes wrong
-
-Right-click the web icon by the clock and choose "Show the problem log". It records speeds and errors, never pictures or app names. Settings live in `%APPDATA%\WEBHEAD`.
-
-`WEBHEAD_DRY_RUN=1` logs what would open instead of opening it. `WEBHEAD_PROFILE=<folder>` uses separate settings.
