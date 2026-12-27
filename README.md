@@ -2,6 +2,8 @@
 
 Say "Hey Spidey" or press F9, make the web-shooter, and a web opens over your desktop with your apps in it. Close your fist on one, pull, and it opens.
 
+![A spider web open over the desktop with eight apps hanging in it. A red gloved hand reaches for Paint.](docs/web.webp)
+
 **[Download it for Windows](../../releases/latest)**. Pick `WEBHEAD-Setup.exe`. You need 64-bit Windows 10 or 11 and a webcam. So far it has been tested on one Windows 11 laptop.
 
 > This is an unofficial, free fan project. It isn't made, endorsed or approved by Marvel, Disney or Sony. Spider-Man and everything related to him belongs to its owners.
