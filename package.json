@@ -4,6 +4,7 @@
   "version": "2.1.0",
   "description": "Say \"Hey Spidey\" or press a key, shoot a web, and pull an app out of it with your hand.",
   "author": "WEBHEAD",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "main": "app/main.js",

@@ -2,11 +2,15 @@
 
 Say "Hey Spidey" or press F9, make the web-shooter, and a web opens over your desktop with your apps in it. Close your fist on one, pull, and it opens.
 
+**[Download it for Windows](../../releases/latest)**. Pick `WEBHEAD-Setup.exe`. You need 64-bit Windows 10 or 11 and a webcam. So far it has been tested on one Windows 11 laptop.
+
+> This is an unofficial, free fan project. It isn't made, endorsed or approved by Marvel, Disney or Sony. Spider-Man and everything related to him belongs to its owners.
+
 WEBHEAD waits by the clock with the camera off. The camera runs only after you call it: about six seconds if nothing happens, or until you put the web away.
 
-## Give it to someone
+## Install
 
-Send them `release/WEBHEAD-Setup.exe`. It installs for the current user without admin rights, starts with Windows, and is removed from Settings > Apps like anything else.
+Run `WEBHEAD-Setup.exe` from [the latest release](../../releases/latest). It installs for the current user without admin rights, starts with Windows, and is removed from Settings > Apps like anything else.
 
 It isn't signed, so Windows may say "Windows protected your PC". Choose More info, then Run anyway.
 
@@ -47,9 +51,16 @@ To add a pronunciation, see `app/phrases.js`.
 
 ## Credits
 
-- Hand model: WebXR Input Profiles, MIT License (`public/hand/LICENSE.txt`)
-- Glove material: made with ElevenLabs
-- Listening: sherpa-onnx, Apache License 2.0, and its 2025 Chinese and English keyword model (`app/voice/README.txt`)
+- Hand tracking: MediaPipe, Apache License 2.0
+- Listening: sherpa-onnx and a keyword model by pkufool, Apache License 2.0
+- 3D: three.js, MIT License. Hand model: WebXR Input Profiles, MIT License
+- Glove material: made with ElevenLabs (elevenlabs.io)
+
+The full texts are in [`app/THIRD-PARTY-NOTICES.txt`](app/THIRD-PARTY-NOTICES.txt).
+
+## Licence
+
+The code is under the [MIT License](LICENSE). The glove pictures, `public/hand/back.webp` and `public/hand/palm.webp`, are not: they were made on ElevenLabs' free plan and are for non-commercial use only.
 
 ## When something goes wrong
 
