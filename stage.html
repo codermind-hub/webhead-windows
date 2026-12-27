@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>WEBHEAD web</title>
+<style>
+html, body { height: 100%; overflow: hidden; user-select: none; cursor: none; background: transparent; }
+body.solid { background: #07080b radial-gradient(circle at 50% 44%, #23252f, #07080b 80%); }
+body.mouse { cursor: default; }
+#dim { position: fixed; inset: 0; opacity: 0; background: radial-gradient(circle at 50% 45%, rgba(10, 11, 17, .72), rgba(3, 3, 6, .94) 82%); }
+body.solid #dim { display: none; }
+canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; }
+</style></head><body>
+<div id="dim"></div><canvas id="web"></canvas><canvas id="hands"></canvas>
+<script type="module" src="/src/stage.ts"></script></body></html>

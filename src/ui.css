@@ -1,0 +1,13 @@
+@import '@fontsource-variable/geist/wght.css';
+:root {
+  color-scheme: dark;
+  --black: #08090c; --glass: #14161c; --raised: #1c1f27; --line: rgba(255, 255, 255, .1);
+  --white: #fff; --soft: #a4a9b8; --crimson: #c3202f;
+  --face: 'Geist Variable', 'Segoe UI Variable Text', 'Segoe UI', sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font: 400 14.5px/1.5 var(--face); }
+h1, h2, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }

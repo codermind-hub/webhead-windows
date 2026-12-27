@@ -1,0 +1,77 @@
+{
+  "name": "webhead",
+  "productName": "WEBHEAD",
+  "version": "2.1.0",
+  "description": "Say \"Hey Spidey\" or press a key, shoot a web, and pull an app out of it with your hand.",
+  "author": "WEBHEAD",
+  "private": true,
+  "type": "module",
+  "main": "app/main.js",
+  "scripts": {
+    "assets": "node scripts/assets.js",
+    "build": "npm run assets && tsc --noEmit && vite build",
+    "start": "npm run build && electron .",
+    "test": "vitest run",
+    "installer": "npm run build && electron-builder --win nsis && node scripts/tidy.js"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "^6.0.0",
+    "@fontsource-variable/geist": "^6.0.0",
+    "@mediapipe/tasks-vision": "^1.5.0",
+    "@types/three": "^0.188.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "build": {
+    "appId": "app.webhead.desktop",
+    "productName": "WEBHEAD",
+    "copyright": "",
+    "asar": false,
+    "compression": "normal",
+    "npmRebuild": false,
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "app/**",
+      "dist/**",
+      "package.json"
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "app/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "WEBHEAD-Setup.${ext}",
+      "runAfterFinish": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "WEBHEAD",
+      "deleteAppDataOnUninstall": true,
+      "include": "build/installer.nsh",
+      "installerIcon": "app/icon.ico",
+      "uninstallerIcon": "app/icon.ico",
+      "differentialPackage": false
+    }
+  },
+  "dependencies": {
+    "sherpa-onnx-node": "^2.0.4"
+  }
+}

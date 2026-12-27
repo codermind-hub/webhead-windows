@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>WEBHEAD</title>
+<style>
+body { height: 100vh; display: grid; grid-template-columns: 448px minmax(0, 1fr); overflow: hidden; background: var(--black); color: #fff; user-select: none; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+#art { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 3; }
+
+#left { padding: 26px 26px 18px 34px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #333744 transparent; display: flex; flex-direction: column; background: radial-gradient(120% 70% at 10% 0%, #191b23, transparent 70%); }
+h1 { font-size: 41px; line-height: 1.1; font-weight: 600; letter-spacing: -.038em; }
+#key { display: inline-block; min-width: 62px; padding: 1px 14px 0; margin: 0 1px; color: #fff; background: linear-gradient(#3a3e4b, #22252e); border: 0; border-radius: 12px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), inset 0 0 0 1px rgba(255, 255, 255, .08), 0 4px 0 #101217, 0 5px 0 rgba(255, 255, 255, .1); line-height: 1.12; font-weight: 600; letter-spacing: -.03em; vertical-align: baseline; }
+#key:active, #key.waiting { transform: translateY(3px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 1px 0 #101217; }
+#key.waiting { font-size: 25px; line-height: 1.92; }
+#state { margin-top: 13px; color: var(--soft); max-width: 46ch; }
+#state.bad { color: #ffb4ab; }
+.voice { display: grid; grid-template-columns: 1fr auto; column-gap: 14px; align-items: center; margin-top: 15px; padding: 12px 15px 13px; border-radius: 15px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 rgba(255, 255, 255, .07); }
+.voice label { font-size: 16px; font-weight: 600; letter-spacing: -.01em; cursor: pointer; }
+.voice small { grid-column: 1; color: var(--soft); font-size: 12.5px; line-height: 1.4; }
+.voice input { grid-area: 1 / 2 / 3; appearance: none; width: 42px; height: 25px; margin: 0; border-radius: 13px; background: #3a3e4a; position: relative; cursor: pointer; transition: background .18s; }
+.voice input::after { content: ''; position: absolute; left: 3px; top: 3px; width: 19px; height: 19px; border-radius: 50%; background: #fff; transition: transform .18s; }
+.voice input:checked { background: var(--crimson); } .voice input:checked::after { transform: translateX(17px); }
+#moves { list-style: none; margin: 10px 0 12px; }
+#moves li { display: grid; grid-template-columns: 1fr 150px; gap: 12px; align-items: center; min-height: 82px; }
+#moves canvas { width: 150px; height: 92px; margin: -5px 0; }
+#moves b { display: block; font-size: 18px; font-weight: 600; letter-spacing: -.015em; }
+#moves span { color: var(--soft); font-size: 13.5px; line-height: 1.42; display: block; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+.big { padding: 9px 16px; border-radius: 12px; border: 0; background: #272a34; color: #fff; font-weight: 550; } .big:hover { background: #323642; }
+.big.main { background: #fff; color: #000; } .big.main:hover { background: #dfe2ea; } .big:disabled { opacity: .5; }
+#options { margin-top: auto; padding-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; font-size: 13.5px; }
+#options label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; min-height: 29px; color: #d5d8e1; }
+#options .wide { grid-column: 1 / -1; }
+#options select { background: #1c1f27; color: #fff; border: 0; border-radius: 9px; padding: 5px 10px; width: 100%; text-align: left; box-shadow: inset 0 0 0 1px var(--line); }
+#options input[type=range] { width: 100%; accent-color: #fff; }
+input[type=checkbox]:not([role]) { width: 17px; height: 17px; margin: 0; accent-color: #fff; }
+#options .tick { display: flex; gap: 9px; min-height: 26px; }
+
+#right { padding: 30px 32px 0; display: grid; grid-template-rows: auto auto auto auto 1fr; min-height: 0; background: #0f1116; border-left: 1px solid var(--line); }
+.head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+h2 { font-size: 25px; font-weight: 600; letter-spacing: -.03em; }
+#total, .hint { color: var(--soft); font-size: 13.5px; }
+#board { position: relative; aspect-ratio: 16 / 8.2; max-height: 44vh; width: 100%; margin: 12px 0 9px; background: radial-gradient(circle at 50% 45%, #23252f, #08090c 88%); border-radius: 20px; box-shadow: inset 0 0 0 1px var(--line), 0 18px 40px rgba(0, 0, 0, .4); overflow: hidden; }
+#board > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tile { position: absolute; width: 126px; margin: -31px 0 0 -63px; padding: 0; text-align: center; touch-action: none; cursor: grab; border-radius: 16px; transition: left .24s, top .24s; z-index: 4; /* in front of the strand */ }
+.tile.held { cursor: grabbing; transition: none; z-index: 5; transform: scale(1.12); }
+.tile canvas { display: block; width: 62px; height: 62px; margin: 0 auto 5px; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .55)); pointer-events: none; }
+.tile .name { display: block; font-size: 12px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 6px #000; }
+.off { position: absolute; left: 83px; top: -7px; width: 23px; height: 23px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #000; font-size: 16px; line-height: 21px; opacity: 0; }
+.tile:hover .off, .tile:focus-visible .off { opacity: 1; }
+#empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--soft); font-size: 17px; }
+#pages { display: flex; gap: 6px; }
+#pages button { min-width: 30px; padding: 3px 9px; border: 0; background: #1c1f27; border-radius: 9px; font-size: 13px; }
+#pages button[aria-current=true] { background: #fff; color: #000; }
+.tools { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin: 17px 0 8px; }
+#search, #browse { padding: 9px 14px; border: 0; border-radius: 12px; background: #1a1d25; box-shadow: inset 0 0 0 1px var(--line); }
+#search::placeholder { color: #8b90a0; }
+#browse { font-weight: 550; } #browse:hover { background: #262a34; }
+#list { list-style: none; overflow-y: auto; min-height: 0; padding-bottom: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; column-gap: 20px; scrollbar-width: thin; scrollbar-color: #333744 transparent; }
+#list label { display: grid; grid-template-columns: 18px 26px 1fr; gap: 12px; align-items: center; padding: 6px 9px; border-radius: 10px; }
+#list label:hover { background: #1a1d25; }
+#list span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#list img, #list .blank { width: 26px; height: 26px; object-fit: contain; }
+.blank { display: inline-block; border-radius: 7px; background: #242833; }
+#list .hint { padding: 10px 9px; grid-column: 1 / -1; }
+</style></head><body>
+<section id="left" aria-label="How to use it">
+  <h1>Press <button id="key" title="Change the key">F9</button>, then&nbsp;shoot.</h1>
+  <p id="state" role="status"></p>
+  <div class="voice"><label for="listen">Or say “Hey Spidey”</label><input id="listen" type="checkbox" role="switch"><small id="hearing" role="status"></small></div>
+  <ol id="moves">
+    <li><p><b>Shoot</b><span>Index and little finger out, middle two folded. Hold still for a moment.</span></p><canvas data-pose="shoot"></canvas></li>
+    <li><p><b>Aim</b><span>Open your hand and move it to an app. Lean in and the glove grows.</span></p><canvas data-pose="open"></canvas></li>
+    <li><p><b>Pull</b><span>Close your fist on it and pull. The app opens.</span></p><canvas data-pose="fist"></canvas></li>
+  </ol>
+  <div class="row"><button id="try" class="big main">Try it now</button><button id="teach" class="big">Teach it my hand</button><button id="reach" class="big" title="Set how far you move your hand to cross the screen">Set my reach</button></div>
+  <div id="options">
+    <label class="wide">Camera <select id="camera"></select></label>
+    <label>Looks for <select id="seconds"><option value="4">4 seconds</option><option value="6">6 seconds</option><option value="10">10 seconds</option></select></label>
+    <label>Sound <input id="volume" type="range" min="0" max="1" step="0.05"></label>
+    <label class="tick" id="loginRow"><input id="login" type="checkbox"> Start with Windows</label>
+    <label class="tick" title="For PCs where the web is slow or looks wrong"><input id="simple" type="checkbox"> Simple graphics</label>
+  </div>
+</section>
+<section id="right" aria-label="Your apps">
+  <div class="head"><h2>Your web</h2><p id="total"></p></div>
+  <div id="board"><canvas></canvas><p id="empty" hidden>Tick some apps below to hang them here</p></div>
+  <div class="head"><p class="hint">Drag apps to rearrange them.</p><nav id="pages" aria-label="Pages of your web"></nav></div>
+  <div class="tools"><input id="search" type="search" placeholder="Search your apps" aria-label="Search your apps"><button id="browse">Add a game or file</button></div>
+  <ul id="list"><li class="hint">Finding your apps</li></ul>
+</section>
+<canvas id="art"></canvas>
+<script type="module" src="/src/setup.ts"></script></body></html>
